@@ -6,9 +6,7 @@ services:
     dockerfilePath: services/auth-service/Dockerfile
     envVars:
       - key: DATABASE_URL
-        sync: false
       - key: JWT_SECRET
-        sync: false
       - key: JWT_ALGORITHM
         value: HS256
       - key: ACCESS_TOKEN_EXPIRE_MINUTES
@@ -22,9 +20,7 @@ services:
     dockerfilePath: services/transactions-service/Dockerfile
     envVars:
       - key: DATABASE_URL
-        sync: false
       - key: JWT_SECRET
-        sync: false
       - key: JWT_ALGORITHM
         value: HS256
       - key: CORS_ORIGINS
