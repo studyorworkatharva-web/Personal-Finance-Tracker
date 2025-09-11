@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: auth-service
+    env: docker
+    plan: free
+    dockerfilePath: services/auth-service/Dockerfile
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: 60
+      - key: CORS_ORIGINS
+        value: https://your-vercel-app.vercel.app
+  - type: web
+    name: transactions-service
+    env: docker
+    plan: free
+    dockerfilePath: services/transactions-service/Dockerfile
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_ALGORITHM
+        value: HS256
+      - key: CORS_ORIGINS
+        value: https://your-vercel-app.vercel.app
