@@ -5,7 +5,7 @@ import io
 from datetime import datetime
 from typing import List
 
-from fastapi import APIRouter, Depends, UploadFile, File, HTTPException, status
+from fastapi import APIRouter, Depends, UploadFile, File, HTTPException, status, Response
 from sqlalchemy.orm import Session
 
 from .db import get_db
@@ -18,12 +18,14 @@ router = APIRouter(prefix="/transactions", tags=["transactions"])
 
 
 @router.get("/", response_model=List[TransactionOut])
+
 def list_transactions(db: Session = Depends(get_db), user_id: int = Depends(get_current_user_id)) -> List[TransactionOut]:
 	items = db.query(Transaction).filter(Transaction.user_id == user_id).order_by(Transaction.date.desc()).all()
 	return items
 
 
 @router.post("/", response_model=TransactionOut, status_code=status.HTTP_201_CREATED)
+
 def create_transaction(payload: TransactionCreate, db: Session = Depends(get_db), user_id: int = Depends(get_current_user_id)) -> TransactionOut:
 	category = payload.category or categorize(payload.description, payload.amount)
 	item = Transaction(
@@ -71,13 +73,13 @@ def update_transaction(transaction_id: int, payload: TransactionUpdate, db: Sess
 
 @router.delete("/{transaction_id}", status_code=status.HTTP_204_NO_CONTENT)
 
-def delete_transaction(transaction_id: int, db: Session = Depends(get_db), user_id: int = Depends(get_current_user_id)) -> None:
+def delete_transaction(transaction_id: int, db: Session = Depends(get_db), user_id: int = Depends(get_current_user_id)) -> Response:
 	item = db.get(Transaction, transaction_id)
 	if not item or item.user_id != user_id:
 		raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Not found")
 	db.delete(item)
 	db.commit()
-	return None
+	return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
 @router.post("/upload-csv", response_model=CSVUploadResult)

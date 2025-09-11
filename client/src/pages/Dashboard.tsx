@@ -75,7 +75,7 @@ export default function Dashboard({ token, userEmail, onLogout }: { token: strin
 
 			<section className="bg-white rounded shadow p-4">
 				<h2 className="font-medium mb-2">Transactions</h2>
-				<TransactionsTable token={token} />
+				<TransactionsTable token={token} refreshKey={refreshKey} />
 			</section>
 		</div>
 	)

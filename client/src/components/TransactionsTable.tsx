@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
 import { listTransactions } from '../api'
 
-export default function TransactionsTable({ token }: { token: string }) {
+export default function TransactionsTable({ token, refreshKey = 0 }: { token: string; refreshKey?: number }) {
 	const [rows, setRows] = useState<any[]>([])
 
 	useEffect(() => {
 		listTransactions(token).then(setRows).catch(console.error)
-	}, [token])
+	}, [token, refreshKey])
 
 	return (
 		<div className="overflow-x-auto">
