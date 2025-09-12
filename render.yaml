@@ -14,7 +14,7 @@ services:
       - key: ACCESS_TOKEN_EXPIRE_MINUTES
         value: 60
       - key: CORS_ORIGINS
-        value: https://your-vercel-app.vercel.app
+        value: https://personal-finance-tracker-lovat-nine.vercel.app/
   - type: web
     name: transactions-service
     env: docker
@@ -28,4 +28,4 @@ services:
       - key: JWT_ALGORITHM
         value: HS256
       - key: CORS_ORIGINS
-        value: https://your-vercel-app.vercel.app
+        value: https://personal-finance-tracker-lovat-nine.vercel.app/
