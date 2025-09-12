@@ -7,7 +7,9 @@ services:
     dockerfilePath: services/auth-service/Dockerfile
     envVars:
       - key: DATABASE_URL
+        value: dd5012b57a94c66e45ce3a267f62ecd5
       - key: JWT_SECRET
+        value: fc2f5185050dcd650f7113fa30d32563
       - key: JWT_ALGORITHM
         value: HS256
       - key: ACCESS_TOKEN_EXPIRE_MINUTES
@@ -22,7 +24,9 @@ services:
     dockerfilePath: services/transactions-service/Dockerfile
     envVars:
       - key: DATABASE_URL
+        value: 6dedd682d7f9a48ee6c9159f5dc262d4
       - key: JWT_SECRET
+        value: 16d1a9325926ffc67cd841ffd73ae5f2
       - key: JWT_ALGORITHM
         value: HS256
       - key: CORS_ORIGINS
