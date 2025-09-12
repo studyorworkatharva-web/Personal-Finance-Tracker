@@ -6,7 +6,7 @@ services:
     dockerfilePath: services/auth-service/Dockerfile
     envVars:
       - key: DATABASE_URL
-        value: dd5012b57a94c66e45ce3a267f62ecd5
+        value: postgresql://finance_user:1EZPKAphtksVAbZK0K5FC5tASkq4e7IZ@dpg-d31pf6jipnbc73ci7140-a.oregon-postgres.render.com/finance_5ld3
       - key: JWT_SECRET
         value: fc2f5185050dcd650f7113fa30d32563
       - key: JWT_ALGORITHM
@@ -22,7 +22,7 @@ services:
     dockerfilePath: services/transactions-service/Dockerfile
     envVars:
       - key: DATABASE_URL
-        value: 6dedd682d7f9a48ee6c9159f5dc262d4
+        value: postgresql://finance_user:1EZPKAphtksVAbZK0K5FC5tASkq4e7IZ@dpg-d31pf6jipnbc73ci7140-a.oregon-postgres.render.com/finance_5ld3
       - key: JWT_SECRET
         value: fc2f5185050dcd650f7113fa30d32563
       - key: JWT_ALGORITHM
