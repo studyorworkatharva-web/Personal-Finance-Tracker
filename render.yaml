@@ -3,6 +3,7 @@ services:
     name: auth-service
     env: docker
     plan: free
+    rootDir: services/auth-service
     dockerfilePath: services/auth-service/Dockerfile
     envVars:
       - key: DATABASE_URL
@@ -17,6 +18,7 @@ services:
     name: transactions-service
     env: docker
     plan: free
+    rootDir: services/transactions-service
     dockerfilePath: services/transactions-service/Dockerfile
     envVars:
       - key: DATABASE_URL
