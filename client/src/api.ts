@@ -1,6 +1,8 @@
 const AUTH_BASE = import.meta.env.VITE_AUTH_URL || 'http://localhost:8000'
 const TX_BASE = import.meta.env.VITE_TX_URL || 'http://localhost:8001'
 
+console.log('API Base URLs:', { AUTH_BASE, TX_BASE })
+
 export type LoginResponse = { access_token: string; token_type: string }
 
 export async function login(email: string, password: string): Promise<LoginResponse> {
