@@ -7,6 +7,7 @@ from fastapi import FastAPI, Depends, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
+from contextlib import asynccontextmanager
 
 from .db import Base, engine, get_db
 from .models import User
@@ -19,7 +20,22 @@ def get_cors_origins() -> List[str]:
 	return [o.strip() for o in origins if o.strip()]
 
 
-app = FastAPI(title="Auth Service")
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+	# Startup
+	try:
+		print("Starting up Auth Service...")
+		print(f"DATABASE_URL: {os.getenv('DATABASE_URL', 'NOT SET')}")
+		Base.metadata.create_all(bind=engine)
+		print("Database tables created successfully")
+	except Exception as e:
+		print(f"Startup error: {e}")
+		raise
+	yield
+	# Shutdown (if needed)
+
+
+app = FastAPI(title="Auth Service", lifespan=lifespan)
 
 app.add_middleware(
 	CORSMiddleware,
@@ -28,11 +44,6 @@ app.add_middleware(
 	allow_methods=["*"],
 	allow_headers=["*"],
 )
-
-
-@app.on_event("startup")
-def on_startup() -> None:
-	Base.metadata.create_all(bind=engine)
 
 
 @app.get("/health")
