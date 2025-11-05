@@ -23,13 +23,34 @@ export default function Simulation({ userId, goBack }: { userId: string; goBack:
                 <h1 className="text-2xl font-semibold">Scenario Simulation</h1>
                 <button className="text-blue-600" onClick={goBack}>Back</button>
             </div>
-            <form onSubmit={onRun} className="grid grid-cols-1 md:grid-cols-6 gap-2 bg-white p-4 rounded shadow">
-                <input className="border rounded p-2 w-full md:col-span-2 min-w-0" placeholder="Monthly income (e.g. 5000)" value={form.income} onChange={e => setForm({ ...form, income: e.target.value })} />
-                <input className="border rounded p-2 w-full md:col-span-2 min-w-0" placeholder="Monthly expenses (e.g. 4000)" value={form.expenses} onChange={e => setForm({ ...form, expenses: e.target.value })} />
-                <input className="border rounded p-2 w-full md:col-span-1 min-w-0" placeholder="Income change % (e.g. 0.1)" value={form.incPct} onChange={e => setForm({ ...form, incPct: e.target.value })} />
-                <input className="border rounded p-2 w-full md:col-span-1 min-w-0" placeholder="Expenses change % (e.g. -0.05)" value={form.expPct} onChange={e => setForm({ ...form, expPct: e.target.value })} />
-                <input className="border rounded p-2 w-full md:col-span-1 min-w-0" placeholder="Months (e.g. 12)" value={form.months} onChange={e => setForm({ ...form, months: e.target.value })} />
-                <button className="bg-blue-600 text-white rounded px-3 py-2 md:col-span-6">Run</button>
+            <form onSubmit={onRun} className="bg-white p-4 rounded shadow space-y-3">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <label className="block">
+                        <span className="text-sm text-slate-600">Monthly income</span>
+                        <input type="number" inputMode="decimal" className="mt-1 border rounded p-2 w-full" placeholder="e.g. 5000" value={form.income} onChange={e => setForm({ ...form, income: e.target.value })} />
+                    </label>
+                    <label className="block">
+                        <span className="text-sm text-slate-600">Monthly expenses</span>
+                        <input type="number" inputMode="decimal" className="mt-1 border rounded p-2 w-full" placeholder="e.g. 4000" value={form.expenses} onChange={e => setForm({ ...form, expenses: e.target.value })} />
+                    </label>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <label className="block">
+                        <span className="text-sm text-slate-600">Income change (fraction)</span>
+                        <input type="number" step="0.01" inputMode="decimal" className="mt-1 border rounded p-2 w-full" placeholder="e.g. 0.10 for +10%" value={form.incPct} onChange={e => setForm({ ...form, incPct: e.target.value })} />
+                    </label>
+                    <label className="block">
+                        <span className="text-sm text-slate-600">Expenses change (fraction)</span>
+                        <input type="number" step="0.01" inputMode="decimal" className="mt-1 border rounded p-2 w-full" placeholder="e.g. -0.05 for -5%" value={form.expPct} onChange={e => setForm({ ...form, expPct: e.target.value })} />
+                    </label>
+                    <label className="block">
+                        <span className="text-sm text-slate-600">Months</span>
+                        <input type="number" className="mt-1 border rounded p-2 w-full" placeholder="e.g. 12" value={form.months} onChange={e => setForm({ ...form, months: e.target.value })} />
+                    </label>
+                </div>
+                <div className="pt-1">
+                    <button className="bg-blue-600 text-white rounded px-4 py-2">Run</button>
+                </div>
             </form>
             {data && (
                 <div className="bg-white p-4 rounded shadow">
