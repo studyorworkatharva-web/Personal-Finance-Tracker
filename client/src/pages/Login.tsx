@@ -17,15 +17,15 @@ export default function Login({ onLogin, goSignup }: { onLogin: (email: string, 
 
 	return (
 		<div className="min-h-screen flex items-center justify-center p-4">
-			<form onSubmit={submit} className="bg-white shadow rounded p-6 w-full max-w-sm space-y-4">
+			<form onSubmit={submit} className="card p-6 w-full max-w-sm space-y-4">
 				<h1 className="text-xl font-semibold">Login</h1>
-				{error && <div className="text-red-600 text-sm">{error}</div>}
-				<input className="w-full border rounded p-2" placeholder="Email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
-				<input className="w-full border rounded p-2" placeholder="Password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
-				<button className="w-full bg-blue-600 text-white rounded p-2">Login</button>
-				<div className="text-sm">
+				{error && <div className="text-red-500 text-sm">{error}</div>}
+				<input className="w-full border rounded p-2 bg-white dark:bg-slate-900 border-gray-200 dark:border-white/15 text-slate-900 dark:text-slate-100 placeholder:text-slate-400" placeholder="Email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+				<input className="w-full border rounded p-2 bg-white dark:bg-slate-900 border-gray-200 dark:border-white/15 text-slate-900 dark:text-slate-100 placeholder:text-slate-400" placeholder="Password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
+				<button className="w-full bg-blue-600 hover:bg-blue-700 transition-all text-white rounded-full p-2">Login</button>
+				<div className="text-sm text-slate-700 dark:text-slate-300">
 					No account?{' '}
-					<button type="button" className="text-blue-600" onClick={goSignup}>Sign up</button>
+					<button type="button" className="text-blue-600 dark:text-blue-400" onClick={goSignup}>Sign up</button>
 				</div>
 			</form>
 		</div>
