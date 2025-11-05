@@ -8,7 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
 
 from .db import Base, engine
-from .routes import router as transactions_router
+from .routes import api as transactions_router
 
 
 def get_cors_origins() -> List[str]:

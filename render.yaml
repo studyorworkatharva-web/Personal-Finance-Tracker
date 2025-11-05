@@ -29,3 +29,42 @@ services:
         value: HS256
       - key: CORS_ORIGINS
         value: https://personal-finance-tracker-lovat-nine.vercel.app/
+      - key: INTERNAL_API_TOKEN
+        sync: false
+
+  - type: web
+    name: ai-insights-service
+    env: docker
+    plan: free
+    dockerfilePath: services/ai-insights-service/Dockerfile
+    envVars:
+      - key: TRANSACTIONS_SERVICE_URL
+        fromService:
+          type: web
+          name: transactions-service
+          property: host
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: INTERNAL_API_TOKEN
+        sync: false
+
+  - type: worker
+    name: worker-service
+    env: docker
+    plan: free
+    dockerfilePath: services/worker-service/Dockerfile
+    envVars:
+      - key: TRANSACTIONS_SERVICE_URL
+        fromService:
+          type: web
+          name: transactions-service
+          property: host
+      - key: AI_SERVICE_URL
+        fromService:
+          type: web
+          name: ai-insights-service
+          property: host
+      - key: INTERNAL_API_TOKEN
+        sync: false
+      - key: WORKER_CRON
+        value: "0 9 * * *"

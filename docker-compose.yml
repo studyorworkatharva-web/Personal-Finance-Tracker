@@ -31,10 +31,32 @@ services:
       JWT_SECRET: change_me_dev_secret
       JWT_ALGORITHM: HS256
       CORS_ORIGINS: http://localhost:5173,http://localhost:3000
+      INTERNAL_API_TOKEN: dev_internal_token
     ports:
       - "8001:8001"
     depends_on:
       - postgres
+
+  ai-insights-service:
+    build: ./services/ai-insights-service
+    environment:
+      TRANSACTIONS_SERVICE_URL: http://transactions-service:8001
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      INTERNAL_API_TOKEN: dev_internal_token
+    ports:
+      - "8002:8000"
+    depends_on:
+      - transactions-service
+
+  worker-service:
+    build: ./services/worker-service
+    environment:
+      TRANSACTIONS_SERVICE_URL: http://transactions-service:8001
+      AI_SERVICE_URL: http://ai-insights-service:8000
+      INTERNAL_API_TOKEN: dev_internal_token
+      WORKER_CRON: "0 9 * * *"
+    depends_on:
+      - ai-insights-service
 
 volumes:
   pgdata:

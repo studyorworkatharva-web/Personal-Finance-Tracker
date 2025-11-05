@@ -3,11 +3,15 @@ import { login, signup, me, listTransactions, createTransaction, uploadCsv } fro
 import Login from './pages/Login'
 import Signup from './pages/Signup'
 import Dashboard from './pages/Dashboard'
+import Goals from './pages/Goals'
+import Insights from './pages/Insights'
+import Simulation from './pages/Simulation'
 
 export default function App() {
 	const [token, setToken] = useState<string | null>(() => localStorage.getItem('token'))
-	const [page, setPage] = useState<'login' | 'signup' | 'dashboard'>(() => (token ? 'dashboard' : 'login'))
+	const [page, setPage] = useState<'login' | 'signup' | 'dashboard' | 'goals' | 'insights' | 'simulate'>(() => (token ? 'dashboard' : 'login'))
 	const [userEmail, setUserEmail] = useState<string>('')
+	const [userId, setUserId] = useState<number | null>(null)
 	const [loading, setLoading] = useState<boolean>(false)
 	const [error, setError] = useState<string | null>(null)
 
@@ -17,6 +21,7 @@ export default function App() {
 		setError(null)
 		me(token).then((u) => {
 			setUserEmail(u.email)
+			setUserId(u.id)
 			setLoading(false)
 		}).catch((err) => {
 			console.error('Auth check failed:', err)
@@ -61,5 +66,9 @@ export default function App() {
 	if (page === 'login') return <Login onLogin={handleLogin} goSignup={() => setPage('signup')} />
 	if (page === 'signup') return <Signup onSignup={handleSignup} goLogin={() => setPage('login')} />
 
-	return <Dashboard token={token!} userEmail={userEmail} onLogout={handleLogout} />
+	if (page === 'goals') return <Goals token={token!} goBack={() => setPage('dashboard')} />
+	if (page === 'insights') return <Insights token={token!} userId={String(userId)} goBack={() => setPage('dashboard')} />
+	if (page === 'simulate') return <Simulation userId={String(userId)} goBack={() => setPage('dashboard')} />
+
+	return <Dashboard token={token!} userEmail={userEmail} onLogout={handleLogout} setPage={setPage} />
 }
